@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+html {
+  font-size: 78%;
+}
+/* Ensure design tokens are available at root for immediate use */
+:root {
+  --color-special-red2: #b83016;
+}
+/* Tailwind utilities are imported from latihan/index.css (entry). Remove duplicate import here. */
+
+
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-poppins: "Montserrat", sans-serif;
+
+  --color-primary: #299d91;
+  --color-secondary: #525256;
+  --color-defaultBlack: #191919;
+  --color-gray-01: #666666;
+  --color-gray-02: #878787;
+  --color-gray-03: #9f9f9f;
+  --color-gray-05: #e8e8e8;
+  --color-gray-06: #f3f3f3;
+  --color-special-bg: rgba(210, 210, 210, 0.25);
+  --color-special-bg2: rgba(255, 255, 255, 0.7);
+  --color-special-bg3: rgba(255, 255, 255, 0.08);
+  --color-special-mainBg: #f4f5f7;
+  --color-special-green: #4daf6e;
+  --color-special-red: #e73d1c;
+  --color-special-red2: #b83016;
+}
+
+/* Utilities for Special Red2 token */
+.bg-special-red2 { background-color: var(--color-special-red2); }
+.text-special-red2 { color: var(--color-special-red2); }
+.border-special-red2 { border-color: var(--color-special-red2); }
+
+/* Utilities for brand tokens used in components */
+.bg-defaultBlack { background-color: var(--color-defaultBlack); }
+.text-special-bg2 { color: var(--color-special-bg2); }
+.bg-special-mainBg { background-color: var(--color-special-mainBg); }
+
+/* PostCard styles */
+.post-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 178px;
+}
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.post-card--active {
+  transform: scale(1.02);
+  border: 1px solid var(--color-special-red2);
+  background-color: rgba(184,48,22,0.06);
+}
+.post-card__title {
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.19rem;
+  line-height: 1.2;
+}
+.post-card__body {
+  font-size: 1rem;
+  color: var(--color-gray-01);
+  line-height: 1.28;
+}
+.post-card__footer { display:flex; justify-content:center; }
+.post-card__btn {
+  background: #6b7280; 
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+  font-size: 0.85rem;
+}
+.post-card__btn:hover { transform: translateY(-2px); filter:brightness(1.05); }
+.post-card__btn--clicked { background: var(--color-special-red2); }
+
+/* Responsive grid usage helper */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .posts-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
